@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="jv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nadya Friska ❤️</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* RESET & BASE */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ff6b9d 0%, #c44569 50%, #6b5b95 100%);
+            min-height: 100vh;
+            color: #333;
+            padding: 15px;
+        }
+
+        /* BACKGROUND HEARTS */
+        .bg-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .bg-hearts span {
+            position: absolute;
+            font-size: 2rem;
+            animation: float 10s infinite linear;
+            opacity: 0.2;
+        }
+
+        .bg-hearts span:nth-child(1) { top: 10%; left: -10%; animation-delay: 0s; }
+        .bg-hearts span:nth-child(2) { top: 30%; left: -20%; animation-delay: 2s; }
+        .bg-hearts span:nth-child(3) { top: 50%; left: -30%; animation-delay: 4s; }
+        .bg-hearts span:nth-child(4) { top: 70%; left: -40%; animation-delay: 6s; }
+        .bg-hearts span:nth-child(5) { top: 90%; left: -50%; animation-delay: 8s; }
+
+        @keyframes float {
+            0% { transform: translateX(0) rotate(0deg); }
+            100% { transform: translateX(200vw) rotate(360deg); }
+        }
+
+        /* CONTAINER */
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* PAGES */
+        .page {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* HEADER */
+        header {
+            text-align: center;
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .avatar img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            border: 4px solid #ff6b9d;
+            margin-bottom: 10px;
+        }
+
+        header h1 {
+            color: #c44569;
+            font-size: 1.6rem;
+            margin-bottom: 5px;
+        }
+
+        header .tagline {
+            color: #666;
+        }
+
+        /* SECTION */
+        .section {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+
+        .section h2 {
+            color: #c44569;
+            font-size: 1.2rem;
+            margin-bottom: 12px;
+        }
+
+        .section h2 i {
+            margin-right: 8px;
+        }
+
+        .jawa-text {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: #444;
+        }
+
+        /* BUTTONS */
+        .menu-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: linear-gradient(135deg, #ff6b9d, #c44569);
+            color: white;
+            padding: 15px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-bottom: 10px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+            width: 100%;
+        }
+
+        .menu-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(196, 69, 105, 0.4);
+        }
+
+        .menu-btn.secondary {
+            background: linear-gradient(135deg, #6b5b95, #4a4063);
+        }
+
+        /* REASON LIST */
+        .reason-list, .likes-list {
+            list-style: none;
+        }
+
+        .reason-list li, .likes-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+            color: #555;
+        }
+
+        .reason-list li:last-child, .likes-list li:last-child {
+            border-bottom: none;
+        }
+
+        /* SPECIAL BOX */
+        .special-box {
+            background: linear-gradient(135deg, #ffecd2, #fcb69f);
+            border: 3px solid #ff6b9d;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .quote-text {
+            font-style: italic;
+            font-size: 1rem;
+            line-height: 1.8;
+        }
+
+        .highlight {
+            color: #ff6b9d;
+            font-weight: bold;
+        }
+
+        /* TRAITS */
+        .traits {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .trait {
+            background: linear-gradient(135deg, #ff6b9d, #c44569);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        /* MESSAGE BOX */
+        .message-box {
+            background: #f8f9fa;
+            border-left: 4px solid #ff6b9d;
+            padding: 15px;
+            border-radius: 0 10px 10px 0;
+            margin-bottom: 15px;
+        }
+
+        .message-date {
+            color: #999;
+            font-size: 0.8rem;
+            margin-bottom: 5px;
+        }
+
+        .message-content {
+            font-style: italic;
+            margin-bottom: 5px;
+        }
+
+        .message-author {
+            color: #c44569;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        /* FORM */
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #eee;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #ff6b9d;
+        }
+
+        /* NAV BUTTONS */
+        .nav-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            color: white;
+            padding: 15px;
+            font-size: 0.9rem;
+        }
+
+        /* PROFILE IMG */
+        .profile-img {
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .profile-img img {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            border: 5px solid #ff6b9d;
+        }
+
+        .status-badge {
+            background: #ff6b9d;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Hearts -->
+    <div class="bg-hearts">
+        <span>❤️</span>
+        <span>💕</span>
+        <span>💗</span>
+        <span>💖</span>
+        <span>💘</span>
+    </div>
+
+    <div class="container">
+        
+        <!-- ===== HALAMAN UTAMA ===== -->
+        <div id="home" class="page active">
+            <header>
+                <div class="avatar">
+                    <img src="https://ui-avatars.com/api/?name=Nadya+Friska&background=ff6b9d&color=fff&size=200&font-size=0.4" alt="Nadya">
+                </div>
+                <h1>Nadya Friska ❤️</h1>
+                <p class="tagline">Teman Kesayangan ❤️</p>
+            </header>
+
+            <!-- Menu -->
+            <div class="section">
+                <h2><i class="fas fa-bars"></i> Menu</h2>
+                <button class="menu-btn" onclick="showPage('tentang')">
+                    <i class="fas fa-heart"></i> Tentang
+                </button>
+                <button class="menu-btn" onclick="showPage('pesan')">
+                    <i class="fas fa-envelope"></i> Pesan Special
+                </button>
+            </div>
+
+            <!-- Sambutan -->
+            <div class="section">
+                <h2><i class="fas fa-hand-sparkles"></i> Assalamu'alaikum!</h2>
+                <p class="jawa-text">
+                    Hai Nadya! 😍<br><br>
+                    Website iki tak buat khusus merga kamu iku orang special banget kanggo aku. 
+                    Mugo-mugo seneng ya!
+                </p>
+            </div>
+
+            <!-- Kenapa Special -->
+            <div class="section">
+                <h2><i class="fas fa-star"></i> Kenapa Nadya Special?</h2>
+                <ul class="reason-list">
+                    <li>💕 Jenengane ndhasar samudoro</li>
+                    <li>💕 Senyume nggiokake atiku</li>
+                    <li>💕 Termanis kang tak tunyo</li>
+                    <li>💕 Selalu ada pas aku butuh</li>
+                    <li>💕 Sing paling ngerti aku</li>
+                </ul>
+            </div>
+
+            <!-- Ucapan -->
+            <div class="section special-box">
+                <h2><i class="fas fa-quote-left"></i> Ucapan</h2>
+                <p class="quote-text">
+                    "Nadya, kamu itu istimewa. Ora ana sing bisa ngganti kahananmu ing atiku. 
+                    Mugo-mugo sakteruse uripmu pinaringan kasugihan, sehat, lan kebahagiaan!"
+                </p>
+                <p style="margin-top: 10px; color: #c44569;">- Someone who loves you ❤️</p>
+            </div>
+
+            <footer>
+                <p>❤️ Made with love for Nadya Friska ❤️</p>
+            </footer>
+        </div>
+
+
+        <!-- ===== HALAMAN TENTANG ===== -->
+        <div id="tentang" class="page">
+            <button class="menu-btn secondary" onclick="showPage('home')" style="margin-bottom: 15px;">
+                <i class="fas fa-arrow-left"></i> Bali menyang Menu
+            </button>
+
+            <header>
+                <h1><i class="fas fa-heart"></i> Tentang Nadya</h1>
+            </header>
+
+            <!-- Profil -->
+            <div class="section">
+                <div class="profile-img">
+                    <img src="https://ui-avatars.com/api/?name=Nadya+Friska&background=ff6b9d&color=fff&size=200&font-size=0.4" alt="Nadya">
+                </div>
+                <h2 style="text-align: center; color: #c44569;">Nadya Friska</h2>
+                <p style="text-align: center;"><span class="status-badge">Teman Kesayangan ❤️</span></p>
+            </div>
+
+            <!-- Sifat -->
+            <div class="section">
+                <h2><i class="fas fa-user-friends"></i> Sifat-sifatku</h2>
+                <div class="traits">
+                    <span class="trait">😊 Baik Hati</span>
+                    <span class="trait">😍 Cantik</span>
+                    <span class="trait">💪 Kuat</span>
+                    <span class="trait">🎀 Penuh Kasih</span>
+                    <span class="trait">🌟 Bright</span>
+                    <span class="trait">💕 Unique</span>
+                    <span class="trait">🤗 Friendly</span>
+                    <span class="trait">✨ Amazing</span>
+                </div>
+            </div>
+
+            <!-- Sing Taktresno -->
+            <div class="section">
+                <h2><i class="fas fa-heart"></i> Sing Taktresno</h2>
+                <ul class="likes-list">
+                    <li>🎵 Ndenger music</li>
+                    <li>📱 Scroll medsos</li>
+                    <li>🍕 mangan</li>
+                    <li>💤 turu</li>
+                    <li>🤭 ngobrol bareng aku</li>
+                </ul>
+            </div>
+
+            <!-- Pesan -->
+            <div class="section special-box">
+                <h2><i class="fas fa-star"></i> Pesan kugo Nadya</h2>
+                <p class="quote-text">
+                    Nadya, sman kui 🌟<br><br>
+                    Ora perlu dadi wong liyo,<br>
+                    Merga sman iku <strong>sempurna</strong> sak durunge.<br><br>
+                    Senyummu nggiokake dina-dina aku,<br>
+                    Ningene iso nylametno ati.<br><br>
+                    <strong>Matur suwun pun dadi bagian teko urepku!</strong><br>
+                    ❤️ I Love You Nadya Friska ❤️
+                </p>
+            </div>
+
+            <!-- Tombol -->
+            <div class="section">
+                <button class="menu-btn" onclick="showPage('pesan')">
+                    <i class="fas fa-paper-plane"></i> Kirim Pesan
+                </button>
+            </div>
+
+            <footer>
+                <p>❤️ Created with love ❤️</p>
+            </footer>
+        </div>
+
+
+        <!-- ===== HALAMAN PESAN ===== -->
+        <div id="pesan" class="page">
+            <button class="menu-btn secondary" onclick="showPage('home')" style="margin-bottom: 15px;">
+                <i class="fas fa-arrow-left"></i> Bali menyang Menu
+            </button>
+
+            <header>
+                <h1><i class="fas fa-envelope-open-text"></i> Pesan Kugo Nadya</h1>
+                <p class="tagline">Tulis sesuatu yang ingin kamu sampaikan ❤️</p>
+            </header>
+
+            <!-- Form -->
+            <div class="section">
+                <h2><i class="fas fa-pen"></i> Tulis Pesan</h2>
+                <form id="messageForm" onsubmit="kirimPesan(event)">
+                    <div class="form-group">
+                        <label><i class="fas fa-user"></i> Jenengmu</label>
+                        <input type="text" id="senderName" placeholder="Tulis jenengmu..." required>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-comment"></i> Pesanmu</label>
+                        <textarea id="messageText" rows="4" placeholder="Tulis pesan special kanggo Nadya..." required></textarea>
+                    </div>
+                    <button type="submit" class="menu-btn">
+                        <i class="fas fa-paper-plane"></i> Kirim Pesan ❤️
+                    </button>
+                </form>
+            </div>
+
+            <!-- Pesan Sing Ada -->
+            <div class="section">
+                <h2><i class="fas fa-history"></i> Pesan-Pesan Sing Tak Touch</h2>
+                <div class="message-box">
+                    <p class="message-date">Hari ini</p>
+                    <p class="message-content">"Nadya, uripku iso rung tanpa kowe. Mugo-mugo selawase dadi kanca sing paling apik!"</p>
+                    <p class="message-author">- Your Special Someone ❤️</p>
+                </div>
+                <div class="message-box">
+                    <p class="message-date">Kemaren</p>
+                    <p class="message-content">"Thank you sudah selalu ada untukku. Kamu the best!"</p>
+                    <p class="message-author">- Someone who cares ❤️</p>
+                </div>
+            </div>
+
+            <!-- Quote -->
+            <div class="section special-box">
+                <h2><i class="fas fa-quote-right"></i> Quote</h2>
+                <p class="quote-text">
+                    "Nadya,<br><br>
+                    Kowe iku alasan aku iso mesem saben dinane.<br>
+                    Ora perlu jadi wong liya,<br>
+                    Merga kowe iku <strong>sempurna</strong>."<br><br>
+                    <strong>❤️ ILY Nadya Friska ❤️</strong>
+                </p>
+            </div>
+
+            <!-- Tombol -->
+            <div class="section">
+                <button class="menu-btn secondary" onclick="showPage('tentang')">
+                    <i class="fas fa-user"></i> Lihat Tentang Nadya
+                </button>
+            </div>
+
+            <footer>
+                <p>❤️ Pesan dari hati ❤️</p>
+            </footer>
+        </div>
+
+    </div>
+
+    <!-- JAVASCRIPT YANG DITUNGGU-TUNGGU! -->
+    <script>
+        // Fungsi untuk pindah halaman
+        function showPage(pageId) {
+            // Semua halaman disembunyikan dulu
+            var pages = document.querySelectorAll('.page');
+            for (var i = 0; i < pages.length; i++) {
+                pages[i].classList.remove('active');
+            }
+            
+            // Halaman yang dipilih ditampilkan
+            document.getElementById(pageId).classList.add('active');
+            
+            // Scroll ke atas
+            window.scrollTo(0, 0);
+        }
+
+        // Fungsi untuk kirim pesan
+        function kirimPesan(event) {
+            event.preventDefault();
+            
+            var nama = document.getElementById('senderName').value;
+            var pesan = document.getElementById('messageText').value;
+            
+            if (nama && pesan) {
+                alert('Terima kasih ' + nama + '! \n\nPesanmu sudah terkirim untuk Nadya! ❤️\n\n"' + pesan + '"');
+                document.getElementById('messageForm').reset();
+            }
+        }
+
+        // Animasi saat halaman dimuat
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🎉 Website Nadya Friska berhasil dimuat!');
+            console.log('❤️ I love you Nadya!');
+        });
+    </script>
+</body>
+</html>
